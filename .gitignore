@@ -1,0 +1,8 @@
+# Local OS/editor noise
+.DS_Store
+Thumbs.db
+
+# Project output artifacts we do not want in source control
+outputs/
+
+# Keep backend/frontend own ignore rules in effect

@@ -1,0 +1,212 @@
+@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Rajdhani", sans-serif;
+
+  /* ── Tech Mart: White × Black × Orange ── */
+  --color-primary: #080808;
+  --color-secondary: #111111;
+  --color-accent: #ff6a00;
+  --color-purple-glow: #ff9a3c;
+  --color-cyan-glow: #ffffff;
+  --color-glass: rgba(255, 255, 255, 0.03);
+
+  /* Extended tokens */
+  --color-surface: #161616;
+  --color-border: rgba(255, 255, 255, 0.08);
+  --color-border-bright: rgba(255, 106, 0, 0.4);
+  --color-text-muted: rgba(255, 255, 255, 0.45);
+  --color-text-sub: rgba(255, 255, 255, 0.7);
+}
+
+/* ══════════════════════════════════════════
+   BASE
+══════════════════════════════════════════ */
+@layer base {
+  body {
+    @apply bg-primary text-white font-sans antialiased;
+    @apply selection:bg-accent selection:text-white;
+
+    /* Fine dot-matrix grid — product-display floor feel */
+    background-color: #080808;
+    background-image:
+      radial-gradient(circle, rgba(255,255,255,0.06) 1px, transparent 1px);
+    background-size: 28px 28px;
+    background-attachment: fixed;
+  }
+
+  /* Branded scrollbar */
+  ::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #111111;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #ff6a00;
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #ff9a3c;
+  }
+}
+
+/* ══════════════════════════════════════════
+   GLASS CARD
+   White rim top, orange glow bottom
+══════════════════════════════════════════ */
+.glass {
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.05) 0%,
+    rgba(20, 20, 20, 0.85) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-top-color: rgba(255, 255, 255, 0.18);
+  border-bottom-color: rgba(255, 106, 0, 0.2);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.06) inset,
+    0 -1px 0 rgba(255, 106, 0, 0.12) inset;
+}
+
+/* ══════════════════════════════════════════
+   GLOW VARIANTS
+══════════════════════════════════════════ */
+.glow-blue {
+  box-shadow:
+    0 0 0 1px rgba(255, 106, 0, 0.25),
+    0 0 20px rgba(255, 106, 0, 0.3),
+    0 0 60px rgba(255, 106, 0, 0.1);
+}
+
+.glow-purple {
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.15),
+    0 0 20px rgba(255, 255, 255, 0.12),
+    0 4px 40px rgba(255, 255, 255, 0.06);
+}
+
+/* ══════════════════════════════════════════
+   TEXT GRADIENT — White → Orange
+══════════════════════════════════════════ */
+.text-gradient {
+  @apply bg-clip-text text-transparent;
+  background-image: linear-gradient(
+    90deg,
+    #ffffff 0%,
+    #ffe0c8 30%,
+    #ff9a3c 65%,
+    #ff6a00 100%
+  );
+}
+
+/* ══════════════════════════════════════════
+   BUTTON GRADIENT
+   Solid orange with white shimmer sweep on hover
+══════════════════════════════════════════ */
+.btn-gradient {
+  @apply transition-all duration-300 relative overflow-hidden;
+  background: linear-gradient(135deg, #ff6a00 0%, #e85d00 50%, #c94e00 100%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.15) inset,
+    0 2px 12px rgba(255, 106, 0, 0.25);
+}
+
+.btn-gradient::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 25%,
+    rgba(255, 255, 255, 0.18) 50%,
+    transparent 75%
+  );
+  transform: translateX(-120%) skewX(-12deg);
+  transition: transform 0.55s ease;
+}
+
+.btn-gradient:hover::before {
+  transform: translateX(120%) skewX(-12deg);
+}
+
+.btn-gradient:hover {
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.2) inset,
+    0 0 0 1px rgba(255, 106, 0, 0.5),
+    0 0 28px rgba(255, 106, 0, 0.5),
+    0 8px 24px rgba(255, 106, 0, 0.25);
+  background: linear-gradient(135deg, #ff7a1a 0%, #f06000 50%, #d95500 100%);
+}
+
+/* ══════════════════════════════════════════
+   BONUS UTILITY CLASSES
+══════════════════════════════════════════ */
+
+/* Ghost / outline button */
+.btn-ghost {
+  @apply transition-all duration-300;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+}
+
+.btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.45);
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.08);
+}
+
+/* Sale / New / Hot badge */
+.badge-accent {
+  background: #ff6a00;
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-radius: 3px;
+  box-shadow: 0 0 12px rgba(255, 106, 0, 0.45);
+}
+
+/* White label badge */
+.badge-white {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  border-radius: 3px;
+}
+
+/* Dual-tone section divider */
+.divider-tech {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.08) 20%,
+    rgba(255, 106, 0, 0.35) 50%,
+    rgba(255, 255, 255, 0.08) 80%,
+    transparent 100%
+  );
+}
+
+/* ══════════════════════════════════════════
+   HIDE SCROLLBAR
+══════════════════════════════════════════ */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
